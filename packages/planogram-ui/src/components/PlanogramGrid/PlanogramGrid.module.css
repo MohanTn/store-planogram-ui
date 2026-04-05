@@ -1,0 +1,135 @@
+.grid {
+  display: grid;
+  border: 1px solid #d1d5db;
+  overflow: auto;
+  position: relative;
+  background-color: #f9fafb;
+}
+
+.cell {
+  border: 1px solid #d1d5db;
+  padding: 4px 6px;
+  font-size: 11px;
+  line-height: 1.3;
+  overflow: hidden;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  transition: filter 0.1s ease, outline 0.1s ease;
+  position: relative;
+}
+
+.cell:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.cell:hover {
+  filter: brightness(0.92);
+}
+
+.cellAvailable {
+  background-color: #d1fae5;
+  border-color: #6ee7b7;
+}
+
+.cellPartial {
+  background-color: #fef3c7;
+  border-color: #fcd34d;
+}
+
+.cellFull {
+  background-color: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.cellArchived {
+  background-color: #e5e7eb;
+  border-color: #9ca3af;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cellDragging {
+  opacity: 0.4;
+}
+
+.cellDragOver {
+  outline: 2px dashed #2563eb;
+  outline-offset: -2px;
+  background-color: #dbeafe !important;
+}
+
+.cellName {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.cellStatus {
+  font-size: 10px;
+  color: #374151;
+  margin-top: 2px;
+}
+
+.cellMoveMode {
+  outline: 2px solid #7c3aed;
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+.emptyCell {
+  border: 1px dashed #d1d5db;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  background-color: transparent;
+  transition: background-color 0.1s ease;
+}
+
+.emptyCell.cellDragOver {
+  background-color: #dbeafe !important;
+  border-color: #2563eb;
+}
+
+.grabHandle {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  cursor: grab;
+  font-size: 10px;
+  color: #9ca3af;
+  line-height: 1;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.liveRegion {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
